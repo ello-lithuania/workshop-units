@@ -1,0 +1,28 @@
+name: workshop-units
+base: core24
+version: '1.0.0'
+summary: "Unit converter for the workshop: torque, pressure, air flow"
+description: |
+  Converts the units found on tools and in repair manuals: torque (Nm, lbf.ft,
+  kgf.m), pressure (bar, psi, MPa), air flow (l/min, cfm), power, mass and
+  length. It reads inch fractions such as 3/8 or 1-3/8 and finds the nearest
+  inch size to a metric one.
+
+  The tool works offline and needs no permissions. Made by dirbtuvems.lt, a
+  Lithuanian shop for workshop tools.
+website: https://dirbtuvems.lt/
+source-code: https://github.com/ello-lithuania/workshop-units
+issues: https://github.com/ello-lithuania/workshop-units/issues
+contact: info@dirbtuvems.lt
+license: MIT
+grade: stable
+confinement: strict
+
+apps:
+  workshop-units:
+    command: bin/workshop-units
+
+parts:
+  workshop-units:
+    plugin: python
+    source: .

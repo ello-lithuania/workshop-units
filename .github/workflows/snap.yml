@@ -1,0 +1,28 @@
+name: Test and build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: PYTHONPATH=src python3 tests/test_all.py
+      - uses: snapcore/action-build@v1
+        id: build
+      - name: Install and run the snap
+        run: |
+          sudo snap install --dangerous "${{ steps.build.outputs.snap }}"
+          workshop-units 110 Nm lbf.ft
+          workshop-units --fraction 13
+      - uses: actions/upload-artifact@v4
+        with:
+          name: workshop-units-snap
+          path: ${{ steps.build.outputs.snap }}
