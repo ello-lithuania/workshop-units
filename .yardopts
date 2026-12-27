@@ -1,0 +1,5 @@
+--readme ruby/README.md
+--markup markdown
+--title "workshop-units for Ruby"
+--no-private
+ruby/lib/**/*.rb

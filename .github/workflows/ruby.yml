@@ -1,0 +1,33 @@
+name: Ruby tests
+
+on:
+  push:
+    paths: ["ruby/**", ".yardopts", ".github/workflows/ruby.yml"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        ruby: ["2.7", "3.4"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@34b365e1e32b15356c6b9ac5c747c8bcfc9ffd5b # v1.353.0
+        with:
+          ruby-version: ${{ matrix.ruby }}
+      - run: gem install minitest -v "~> 5.15" --no-document
+      - run: ruby -w -Ilib test/workshop_units_test.rb
+        working-directory: ruby
+      - name: README example
+        working-directory: ruby
+        run: ruby -ne 'print if (/^```ruby/../^```$/) && !/^```/; exit if /^```$/' README.md | tee /tmp/example.rb && ruby -w -Ilib /tmp/example.rb
+      - run: gem build workshop-units.gemspec
+        working-directory: ruby
+      - name: Documentation
+        if: matrix.ruby == '3.4'
+        run: gem install yard --no-document && yard doc -n && yard stats --list-undoc
