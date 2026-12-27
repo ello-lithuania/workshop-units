@@ -1,0 +1,49 @@
+context:
+  version: "1.0.0"
+
+package:
+  name: workshop-units
+  version: ${{ version }}
+
+source:
+  path: ..
+
+build:
+  number: 0
+  noarch: python
+  script: python -m pip install . --no-deps --no-build-isolation -vv
+  python:
+    entry_points:
+      - workshop-units = workshop_units.cli:main
+
+requirements:
+  host:
+    - python >=3.9
+    - pip
+    - setuptools >=61
+  run:
+    - python >=3.9
+
+tests:
+  - python:
+      imports:
+        - workshop_units
+        - workshop_units.cli
+  - script:
+      - workshop-units --help
+      - python tests/test_all.py
+    files:
+      source:
+        - tests/
+
+about:
+  homepage: https://dirbtuvems.lt/
+  repository: https://github.com/ello-lithuania/workshop-units
+  documentation: https://github.com/ello-lithuania/workshop-units#readme
+  license: MIT
+  license_file: LICENSE
+  summary: Convert torque, pressure, air flow, power, mass and length for workshop use
+  description: |
+    Converts the units found on tools and in repair manuals and finds the nearest inch fraction to a size in mm, as a Python library and a command.
+
+    Made by [dirbtuvems.lt](https://dirbtuvems.lt/), a Lithuanian shop for workshop tools, including [mechanic's tools](https://dirbtuvems.lt/produkto-kategorija/mechaniko-irankiai/) (in Lithuanian).
