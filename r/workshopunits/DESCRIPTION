@@ -1,0 +1,16 @@
+Package: workshopunits
+Type: Package
+Title: Unit Conversions for the Workshop
+Version: 1.0.0
+Authors@R: c(
+    person("Justas", "Arbatauskis", email = "info@dirbtuvems.lt", role = c("aut", "cre")),
+    person("Dirbtuvems.lt", role = "cph"))
+Description: Converts torque, pressure, air flow, power, mass and length between the
+    metric and imperial units printed on tools, and finds the nearest
+    inch fraction for a size in millimetres. Made for the tool shop
+    <https://dirbtuvems.lt/>.
+License: MIT + file LICENSE
+URL: https://dirbtuvems.lt/, https://github.com/ello-lithuania/workshop-units
+BugReports: https://github.com/ello-lithuania/workshop-units/issues
+Encoding: UTF-8
+Language: en-GB
