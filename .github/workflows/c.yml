@@ -1,0 +1,32 @@
+name: C
+on:
+  push:
+    paths: ["c/**", ".github/workflows/c.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - if: runner.os != 'Windows'
+        run: echo "CFLAGS=-Wall -Wextra -Wpedantic -Werror" >> "$GITHUB_ENV"
+      - run: cmake -S c -B build
+      - run: cmake --build build --config Release
+      - run: ctest --test-dir build -C Release --output-on-failure
+  esp-idf:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        idf: [v5.0.7, v5.4.1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: espressif/esp-idf-ci-action@v1
+        with:
+          esp_idf_version: ${{ matrix.idf }}
+          target: esp32c3
+          path: c/examples/basic

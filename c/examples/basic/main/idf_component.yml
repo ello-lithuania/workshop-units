@@ -1,0 +1,4 @@
+dependencies:
+  ello-lithuania/workshop-units:
+    version: "^1.0.0"
+    override_path: "../../../"

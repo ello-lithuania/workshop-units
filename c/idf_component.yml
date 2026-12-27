@@ -1,0 +1,20 @@
+version: "1.0.0"
+description: "Workshop unit conversions - torque, pressure, air flow, power, mass, length - and inch fractions. Plain C99, no allocations."
+url: https://dirbtuvems.lt/
+repository: https://github.com/ello-lithuania/workshop-units.git
+repository_info:
+  path: c
+issues: https://github.com/ello-lithuania/workshop-units/issues
+license: MIT
+tags:
+  - units
+  - torque
+  - pressure
+  - conversion
+dependencies:
+  idf: ">=5.0"
+files:
+  exclude:
+    - "test/**/*"
+examples:
+  - path: ./examples/basic
