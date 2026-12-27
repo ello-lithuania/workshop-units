@@ -1,0 +1,22 @@
+name: Octave
+
+on:
+  push:
+    paths: ["octave/**", ".github/workflows/octave.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        octave: ["7.3.0", "9.2.0"]
+    container: docker.io/gnuoctave/octave:${{ matrix.octave }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the package and run its tests
+        run: octave --no-gui --eval 'cd octave; run_tests'

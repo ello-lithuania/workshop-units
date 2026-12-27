@@ -1,0 +1,13 @@
+Name: workshop-units
+Version: 1.0.0
+Date: 2026-12-27
+Author: Justas Arbatauskis
+Maintainer: Justas Arbatauskis (https://dirbtuvems.lt/)
+Title: Unit conversions for the workshop
+Description: Convert torque, pressure, air flow, power, mass and length between the
+ metric and imperial units printed on tools, and find the nearest inch
+ fraction for a size in millimetres.
+Categories: Units
+License: MIT
+Url: https://dirbtuvems.lt/
+Depends: octave (>= 7.1.0)
