@@ -1,0 +1,24 @@
+name: Wasmer package
+
+on:
+  push:
+    paths: ["wasmer/**", "src/**", ".github/workflows/wasmer.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: wasmer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: wasmerio/setup-wasmer@v3.1
+      - run: mkdir app && cp -r ../src/workshop_units app/ && cp ../LICENSE .
+      - run: wasmer --version && wasmer package build --out /tmp/p.webc . && ls -l /tmp/p.webc
+      - run: |
+          wasmer run . -- 110 Nm lbf.ft | tee /tmp/out.txt
+          grep -F "81.1318 lbf.ft" /tmp/out.txt

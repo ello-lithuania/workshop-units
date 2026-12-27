@@ -1,0 +1,25 @@
+[package]
+name = "ello-lithuania/workshop-units"
+version = "1.0.0"
+description = "Workshop converter: torque, pressure, air flow, mass"
+license = "MIT"
+license-file = "LICENSE"
+readme = "README.md"
+repository = "https://github.com/ello-lithuania/workshop-units"
+homepage = "https://dirbtuvems.lt/"
+entrypoint = "workshop-units"
+
+[dependencies]
+"python/python" = "3"
+
+[fs]
+"/app" = "app"
+
+[[command]]
+name = "workshop-units"
+module = "python/python:python"
+runner = "https://webc.org/runner/wasi"
+
+[command.annotations.wasi]
+main-args = ["-m", "workshop_units.cli"]
+env = ["PYTHONPATH=/app"]
