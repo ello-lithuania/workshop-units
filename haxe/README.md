@@ -14,4 +14,4 @@ Inputs that make no sense throw a `haxe.Exception` instead of giving a wrong num
 
 Source: https://github.com/ello-lithuania/workshop-units
 
-Made by [dirbtuvems.lt](https://dirbtuvems.lt/), a Lithuanian shop for workshop tools. MIT licence.
+Made by [dirbtuvems.lt](https://dirbtuvems.lt/), a Lithuanian shop for workshop tools, including [mechanic's tools](https://dirbtuvems.lt/produkto-kategorija/mechaniko-irankiai/) (in Lithuanian). MIT licence.
