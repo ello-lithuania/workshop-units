@@ -1,0 +1,19 @@
+[package]
+name = "workshop-units-cli"
+version = "1.0.0"
+edition = "2021"
+publish = false
+description = "Converts torque, pressure, air flow, power, mass and length for workshop use."
+license = "MIT"
+repository = "https://github.com/ello-lithuania/workshop-units"
+
+[[bin]]
+name = "workshop-units"
+path = "src/main.rs"
+
+[dependencies]
+workshop-units = { path = "../rust" }
+
+[profile.release]
+strip = true
+lto = true

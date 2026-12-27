@@ -1,0 +1,55 @@
+name: Windows program
+
+on:
+  push:
+    branches: [main]
+    paths: ["chocolatey/**", "rust/**", ".github/workflows/windows.yml"]
+    tags: ["windows-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      RUSTFLAGS: -C target-feature=+crt-static
+      PYTHONPATH: ${{ github.workspace }}/src
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup update stable; rustup default stable
+      - run: cargo clippy --manifest-path chocolatey/Cargo.toml --target-dir build -- -D warnings
+      - run: cargo build --release --manifest-path chocolatey/Cargo.toml --target-dir build
+      - run: python chocolatey/test.py build/release/workshop-units.exe
+      - name: Pack and install
+        run: |
+          New-Item -ItemType Directory -Force pk/tools, dist | Out-Null
+          Copy-Item build/release/workshop-units.exe pk/tools/
+          Copy-Item LICENSE pk/tools/LICENSE.txt
+          $sha = (Get-FileHash pk/tools/workshop-units.exe -Algorithm SHA256).Hash
+          (Get-Content chocolatey/VERIFICATION.txt -Raw).Replace("__SHA256__", $sha) | Set-Content pk/tools/VERIFICATION.txt -Encoding utf8
+          Copy-Item chocolatey/workshop-units.nuspec pk/
+          choco pack pk/workshop-units.nuspec --outputdirectory dist
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          choco install workshop-units --source "$PWD/dist" -y --no-progress
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          workshop-units --version
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          choco uninstall workshop-units -y
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Copy-Item README.md pk/tools/
+          Compress-Archive pk/tools/* dist/workshop-units-x86_64-pc-windows-msvc.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows
+          path: dist/*
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/windows-v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create ${{ github.ref_name }} (Get-ChildItem dist/*).FullName --title "Windows program 1.0.0" --notes "Command line program for Windows, also packed for Chocolatey."

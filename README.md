@@ -51,4 +51,8 @@ void main()
 
 The same calculations for Rust programs are in [`rust/`](rust/).
 
+## Windows program
+
+`choco install workshop-units` once the package is approved, or the zip from the [releases](https://github.com/ello-lithuania/workshop-units/releases). The source is in [`chocolatey/`](chocolatey/).
+
 Made by [dirbtuvems.lt](https://dirbtuvems.lt/), a Lithuanian shop for workshop tools. MIT licence.

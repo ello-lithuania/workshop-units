@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
+  <metadata>
+    <id>workshop-units</id>
+    <version>1.0.0</version>
+    <title>Workshop Units (torque, pressure and length converter)</title>
+    <authors>dirbtuvems.lt</authors>
+    <owners>ello-lithuania</owners>
+    <projectUrl>https://dirbtuvems.lt/</projectUrl>
+    <projectSourceUrl>https://github.com/ello-lithuania/workshop-units</projectSourceUrl>
+    <packageSourceUrl>https://github.com/ello-lithuania/workshop-units/tree/main/chocolatey</packageSourceUrl>
+    <docsUrl>https://github.com/ello-lithuania/workshop-units#readme</docsUrl>
+    <bugTrackerUrl>https://github.com/ello-lithuania/workshop-units/issues</bugTrackerUrl>
+    <licenseUrl>https://github.com/ello-lithuania/workshop-units/blob/main/LICENSE</licenseUrl>
+    <requireLicenseAcceptance>false</requireLicenseAcceptance>
+    <tags>converter units torque pressure workshop cli</tags>
+    <summary>Converts torque, pressure, air flow, power, mass and length for workshop use.</summary>
+    <description>Small offline command line tool that converts the units found on workshop tools: torque, pressure, air flow, power, mass and length.
+
+- `workshop-units 110 Nm lbf.ft` - torque
+- `workshop-units 8 bar` - a pressure in every other unit
+- `workshop-units 3/8 in mm` - inch fractions are accepted
+- `workshop-units --fraction 13` - the nearest inch size to 13 mm
+- `workshop-units --list` - all known units
+
+The tool needs no network access. Made by [dirbtuvems.lt](https://dirbtuvems.lt/), a Lithuanian workshop equipment and tool shop. MIT licence.</description>
+    <releaseNotes>https://github.com/ello-lithuania/workshop-units/releases</releaseNotes>
+  </metadata>
+  <files>
+    <file src="tools\**" target="tools" />
+  </files>
+</package>
