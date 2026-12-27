@@ -4,9 +4,9 @@
     <id>workshop-units</id>
     <version>1.0.0</version>
     <title>Workshop Units (torque, pressure and length converter)</title>
-    <authors>dirbtuvems.lt</authors>
+    <authors>ello-lithuania</authors>
     <owners>ello-lithuania</owners>
-    <projectUrl>https://dirbtuvems.lt/</projectUrl>
+    <projectUrl>https://github.com/ello-lithuania/workshop-units</projectUrl>
     <projectSourceUrl>https://github.com/ello-lithuania/workshop-units</projectSourceUrl>
     <packageSourceUrl>https://github.com/ello-lithuania/workshop-units/tree/main/chocolatey</packageSourceUrl>
     <docsUrl>https://github.com/ello-lithuania/workshop-units#readme</docsUrl>
@@ -23,7 +23,7 @@
 - `workshop-units --fraction 13` - the nearest inch size to 13 mm
 - `workshop-units --list` - all known units
 
-The tool needs no network access. Made by [dirbtuvems.lt](https://dirbtuvems.lt/), a Lithuanian workshop equipment and tool shop. MIT licence.</description>
+The tool needs no network access. MIT licence.</description>
     <releaseNotes>https://github.com/ello-lithuania/workshop-units/releases</releaseNotes>
   </metadata>
   <files>
