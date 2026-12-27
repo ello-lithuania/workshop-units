@@ -8,7 +8,7 @@
 ## @example
 ## @group
 ## workshop_units ()(1,:)
-##     @result{} { "Nm", "torque" }
+##     @result{} @{ "Nm", "torque" @}
 ## @end group
 ## @end example
 ## @end deftypefn
