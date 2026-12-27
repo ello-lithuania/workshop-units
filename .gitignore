@@ -3,3 +3,10 @@ __pycache__/
 build/
 dist/
 *.snap
+.dub/
+dub.selections.json
+*.a
+*.lib
+*.exe
+*.pdb
+workshop-units-test-*

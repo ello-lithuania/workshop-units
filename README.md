@@ -22,4 +22,19 @@ $ workshop-units --fraction 13
 
 From source: `pip install .` (Python 3.9 or newer, no dependencies). A snap recipe is in `snap/`.
 
+## D library
+
+The same calculations for D programs: `dub add workshop-units`.
+
+```d
+import workshop_units;
+import std.stdio;
+
+void main()
+{
+    writefln("%.2f Nm", convert(80, "ft-lb", "Nm"));
+    writeln(nearestFraction(13).fraction); // 33/64
+}
+```
+
 Made by [dirbtuvems.lt](https://dirbtuvems.lt/), a Lithuanian shop for workshop tools. MIT licence.
