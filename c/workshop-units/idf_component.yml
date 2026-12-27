@@ -3,7 +3,7 @@ description: "Workshop unit conversions - torque, pressure, air flow, power, mas
 url: https://dirbtuvems.lt/
 repository: https://github.com/ello-lithuania/workshop-units.git
 repository_info:
-  path: c
+  path: c/workshop-units
 issues: https://github.com/ello-lithuania/workshop-units/issues
 license: MIT
 tags:
