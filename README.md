@@ -51,6 +51,10 @@ void main()
 
 The same calculations for Rust programs are in [`rust/`](rust/).
 
+## Java library
+
+The same calculations for Java programs are in [`java/`](java/).
+
 ## Windows program
 
 `choco install workshop-units` once the package is approved, or the zip from the [releases](https://github.com/ello-lithuania/workshop-units/releases). The source is in [`chocolatey/`](chocolatey/).

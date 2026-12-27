@@ -1,0 +1,24 @@
+name: java
+on:
+  push:
+    paths: ["java/**", ".github/workflows/java.yml"]
+  pull_request:
+    paths: ["java/**"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        java: [11, 21]
+    defaults:
+      run:
+        working-directory: java
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ matrix.java }}
+      - run: mvn -B -ntp -Prelease verify -Dgpg.skip

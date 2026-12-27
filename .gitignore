@@ -14,3 +14,4 @@ workshop-units-test-*
 /rust/Cargo.lock
 /clojure/target/
 /clojure/.cpcache/
+/java/target/
