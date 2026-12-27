@@ -1,0 +1,10 @@
+site_name: Workshop units guide
+site_description: Torque, pressure, air flow and inch sizes for the workshop
+site_url: https://workshop-units.readthedocs.io/en/latest/
+repo_url: https://github.com/ello-lithuania/workshop-units
+theme: readthedocs
+exclude_docs: requirements.txt
+nav:
+  - Overview: index.md
+  - Units in the workshop: guide.md
+  - Python library: library.md
