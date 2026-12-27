@@ -1,0 +1,14 @@
+[package]
+name = "workshop-units"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.77"
+description = "Workshop unit conversions: torque, pressure, air flow, power, mass and length"
+homepage = "https://dirbtuvems.lt/"
+repository = "https://github.com/ello-lithuania/workshop-units"
+documentation = "https://docs.rs/workshop-units"
+license = "MIT"
+readme = "README.md"
+keywords = ["units", "conversion", "torque", "pressure", "workshop"]
+categories = ["mathematics"]
+authors = ["dirbtuvems.lt"]

@@ -10,3 +10,5 @@ dub.selections.json
 *.exe
 *.pdb
 workshop-units-test-*
+/rust/target/
+/rust/Cargo.lock
