@@ -1,6 +1,6 @@
 [package]
 name = "ello-lithuania/workshop-units"
-version = "1.0.0"
+version = "1.0.1"
 description = "Workshop converter: torque, pressure, air flow, mass"
 license = "MIT"
 license-file = "LICENSE"

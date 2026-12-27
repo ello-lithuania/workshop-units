@@ -28,4 +28,4 @@ The tool is a few plain Python files that run on the `python/python` package. It
 
 Source: https://github.com/ello-lithuania/workshop-units
 
-Made for dirbtuvems.lt, a Lithuanian shop for workshops and tools.
+Made for [dirbtuvems.lt](https://dirbtuvems.lt/), a Lithuanian shop for workshops and tools.
