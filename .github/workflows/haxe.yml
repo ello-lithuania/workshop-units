@@ -1,0 +1,27 @@
+name: Haxe tests
+
+on:
+  push:
+    paths: ["haxe/**", ".github/workflows/haxe.yml"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: haxe
+    steps:
+      - uses: actions/checkout@v4
+      - uses: krdlab/setup-haxe@v1
+        with:
+          haxe-version: 4.3.6
+      - run: haxe -cp src -cp test -main Test --interp
+      - run: haxelib install hxnodejs --quiet && haxe -cp src -cp test -lib hxnodejs -main Test -js /tmp/test.js && node /tmp/test.js
+      - run: haxe -cp src -cp test -main Test -python /tmp/test.py && python3 /tmp/test.py
+      - run: haxe -cp src -cp test -main Test -php /tmp/php && php /tmp/php/index.php
+      - run: zip -r /tmp/package.zip haxelib.json src README.md LICENSE && haxelib install /tmp/package.zip --always
