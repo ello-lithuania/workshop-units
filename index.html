@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workshop unit converter: torque, pressure, air flow and inch sizes</title>
+<meta name="description" content="Convert Nm to ft-lb, bar to psi, l/min to cfm and millimetres to the nearest inch fraction. Works offline, with a table of common spanner sizes.">
+<link rel="canonical" href="https://ello-lithuania.github.io/workshop-units/">
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#1d2125;--soft:#5d666e;--line:#dfe3e6;--paper:#fff;--accent:#805c00;--tint:#fdf6e3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:56px 24px 40px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.1;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font-size:22px;line-height:1.3;margin:48px 0 10px}
+p{margin:0 0 14px;max-width:64ch}
+.lead{color:var(--soft);font-size:19px}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin:32px 0 0}
+label{display:block;font-size:15px;color:var(--soft)}
+input,select{display:block;width:100%;margin-top:6px;padding:11px 12px;font:inherit;font-size:18px;color:var(--ink);background:#fff;border:1px solid #87919a;border-radius:8px}
+input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.out{margin:26px 0 0;padding:24px;background:var(--tint);border-radius:12px}
+.big{font-size:clamp(28px,6vw,40px);font-weight:650;line-height:1.2;margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.out p{margin:6px 0 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px 10px 0;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600}
+a{color:var(--accent)}
+footer{max-width:760px;margin:0 auto;padding:24px 24px 56px;color:var(--soft);font-size:15px}
+footer p{border-top:1px solid var(--line);padding-top:20px;max-width:none}
+</style>
+</head>
+<body>
+<main>
+
+<h1>Workshop unit converter</h1>
+<p class="lead">Torque, pressure, air flow, power, mass and length, as printed on tools and in repair manuals.</p>
+<form id="f">
+<label>Value<input id="value" inputmode="decimal" value="110"></label>
+<label>From<select id="from"></select></label>
+<label>To<select id="to"></select></label>
+</form>
+<div class="out" role="status"><p class="big" id="big">81.1318 lbf·ft</p><p id="note">110 N·m</p></div>
+<h2>Metric size to the nearest inch fraction</h2>
+<form id="g">
+<label>Size, mm<input id="mm" inputmode="decimal" value="13"></label>
+<label>Smallest step<select id="step"><option value="16">1/16 in</option><option value="32">1/32 in</option><option value="64" selected>1/64 in</option></select></label>
+</form>
+<div class="out" role="status"><p class="big" id="frac">33/64 in</p><p id="diff">0.097 mm larger than 13 mm</p></div>
+<h2>Common spanner sizes</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Metric</th><th scope="col">Nearest 1/16 in</th><th scope="col">Difference</th></tr></thead>
+<tbody><tr><td>8 mm</td><td>5/16 in</td><td>−0.06 mm</td></tr>
+<tr><td>10 mm</td><td>3/8 in</td><td>−0.48 mm</td></tr>
+<tr><td>11 mm</td><td>7/16 in</td><td>+0.11 mm</td></tr>
+<tr><td>12 mm</td><td>1/2 in</td><td>+0.70 mm</td></tr>
+<tr><td>13 mm</td><td>1/2 in</td><td>−0.30 mm</td></tr>
+<tr><td>14 mm</td><td>9/16 in</td><td>+0.29 mm</td></tr>
+<tr><td>16 mm</td><td>5/8 in</td><td>−0.12 mm</td></tr>
+<tr><td>17 mm</td><td>11/16 in</td><td>+0.46 mm</td></tr>
+<tr><td>19 mm</td><td>3/4 in</td><td>+0.05 mm</td></tr>
+<tr><td>22 mm</td><td>7/8 in</td><td>+0.22 mm</td></tr>
+<tr><td>24 mm</td><td>15/16 in</td><td>−0.19 mm</td></tr></tbody></table></div>
+<p style="margin-top:16px">A minus means that the inch spanner is smaller than the metric head and will not go on. A plus means play, and a loose spanner can round off the bolt. Use the real size when you can.</p>
+<h2>Three things that get mixed up</h2>
+<p><strong>ft-lb and in-lb.</strong> One foot-pound is twelve inch-pounds, so check which one the wrench shows before you pull.</p>
+<p><strong>PS and hp.</strong> Metric horsepower (PS) is 735.5 W, mechanical horsepower (hp) is 745.7 W.</p>
+<p><strong>bar and at.</strong> The technical atmosphere on old gauges is 0.981 bar, not exactly one.</p>
+
+</main>
+<footer><p>Made by <a href="https://dirbtuvems.lt/">Dirbtuvems</a>, a Lithuanian shop for workshop tools. Nothing you type leaves this page. There is also an <a href="https://github.com/ello-lithuania/workshop-units">open source command line version</a>.</p></footer>
+<script>
+
+var INCH = 0.0254, LB = 0.45359237, G = 9.80665, LBF = LB * G, FOOT = 12 * INCH;
+var KINDS = {
+  Torque: { 'N·m': 1, 'lbf·ft': LBF * FOOT, 'lbf·in': LBF * INCH, 'kgf·m': G, 'kgf·cm': G / 100 },
+  Pressure: { bar: 1e5, psi: LBF / (INCH * INCH), kPa: 1e3, MPa: 1e6, atm: 101325, at: G * 1e4 },
+  'Air flow': { 'l/min': 1, cfm: FOOT * FOOT * FOOT * 1000, 'l/s': 60, 'm³/h': 1000 / 60 },
+  Power: { W: 1, kW: 1e3, PS: 75 * G, hp: 550 * LBF * FOOT },
+  Mass: { kg: 1, g: 1e-3, t: 1e3, lb: LB, oz: LB / 16 },
+  Length: { mm: 1e-3, cm: 1e-2, m: 1, in: INCH, ft: FOOT }
+};
+function kindOf(unit) { return Object.keys(KINDS).find(function (k) { return unit in KINDS[k]; }); }
+function convert(value, from, to) {
+  var k = kindOf(from);
+  return isFinite(value) && k && k === kindOf(to) ? value * KINDS[k][from] / KINDS[k][to] : null;
+}
+function fraction(mm, step) {
+  if (!isFinite(mm) || mm < 0) return null;
+  var n = Math.round(mm / 25.4 * step), whole = Math.floor(n / step), a = n % step, b = step;
+  while (a && a % 2 === 0) { a /= 2; b /= 2; }
+  var text = a ? (whole ? whole + ' ' : '') + a + '/' + b : String(whole);
+  return { text: text, diff: n * 25.4 / step - mm };
+}
+if (typeof document !== 'undefined') {
+
+  var get = function (id) { return document.getElementById(id); };
+  var num = function (id) { var t = get(id).value.trim().replace(',', '.'); return t === '' ? NaN : Number(t); };
+  var options = function (units) { return units.map(function (u) { return '<option>' + u + '</option>'; }).join(''); };
+  get('from').innerHTML = Object.keys(KINDS).map(function (k) {
+    return '<optgroup label="' + k + '">' + options(Object.keys(KINDS[k])) + '</optgroup>';
+  }).join('');
+  var targets = function () {
+    var units = Object.keys(KINDS[kindOf(get('from').value)]);
+    get('to').innerHTML = options(units);
+    get('to').value = units.find(function (u) { return u !== get('from').value; });
+  };
+  var show = function () {
+    var v = num('value'), r = convert(v, get('from').value, get('to').value);
+    get('big').textContent = r === null ? 'Type a number' : Number(r.toPrecision(6)) + ' ' + get('to').value;
+    get('note').textContent = r === null ? '' : v + ' ' + get('from').value;
+  };
+  var size = function () {
+    var mm = num('mm'), r = fraction(mm, Number(get('step').value));
+    get('frac').textContent = r ? r.text + ' in' : 'Type a size in millimetres';
+    get('diff').textContent = !r ? '' : Math.abs(r.diff) < 0.0005 ? 'Exactly ' + mm + ' mm'
+      : Math.abs(r.diff).toFixed(3) + ' mm ' + (r.diff > 0 ? 'larger' : 'smaller') + ' than ' + mm + ' mm';
+  };
+  get('from').addEventListener('change', targets);
+  get('f').addEventListener('input', show);
+  get('f').addEventListener('change', show);
+  get('g').addEventListener('input', size);
+  ['f', 'g'].forEach(function (id) { get(id).addEventListener('submit', function (e) { e.preventDefault(); }); });
+  targets(); show(); size();
+}
+</script>
+</body>
+</html>
